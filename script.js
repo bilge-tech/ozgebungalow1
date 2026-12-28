@@ -1,186 +1,269 @@
-// Otomatik slider geçişi (2 saniyede bir)
+// Oda ve yoga fotoğrafları
+const roomSliders = document.querySelectorAll('.oda-slider');
 
-const phoneInput = document.querySelector("#userPhone");
-const iti = window.intlTelInput(phoneInput, {
-    initialCountry: "tr",
-    separateDialCode: true,
-    utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
-});
-let autoSlider = setInterval(() => {
-    document.querySelectorAll('.oda-slider').forEach(slider => {
-        const nextBtn = slider.querySelector('.next-btn');
-        moveSlider(nextBtn, 1, true);
-    });
+function loadOriginal(photo) {
+    if (!photo.dataset.src) return;
+    photo.src = photo.dataset.src;
+    delete photo.dataset.src;
+}
+
+// Bölüm yaklaşana kadar görünmeyen kareler için büyük fotoğrafları indirme.
+function loadSlider(slider) {
+    slider.querySelectorAll('img[data-src]').forEach(loadOriginal);
+}
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            loadSlider(entry.target);
+            observer.unobserve(entry.target);
+        }
+    }, { rootMargin: '350px' });
+    roomSliders.forEach(slider => observer.observe(slider.closest('.oda-kart')));
+} else {
+    roomSliders.forEach(loadSlider);
+}
+
+const autoSlider = setInterval(() => {
+    roomSliders.forEach(slider => moveSlider(slider.querySelector('.next-btn'), 1, true));
 }, 2000);
 
 function moveSlider(button, direction, isAuto = false) {
-    // isAuto true değilse ve autoSlider tanımlıysa zamanlayıcıyı durdur
-    if (!isAuto && typeof autoSlider !== 'undefined') {
-        clearInterval(autoSlider);
-    }
-
     const slider = button.closest('.oda-slider');
-    
-    // 1. İHTİMAL: Önce bizim yeni kurduğumuz şık yapıyı (slide-item) ara
-    let slides = slider.querySelectorAll('.slider-images .slide-item');
-    
-    // 2. İHTİMAL: Eğer bulamazsa (yani o odayı henüz güncellemediysen), eski resim yapısını (img) kullan
-    if (slides.length === 0) {
-        slides = slider.querySelectorAll('.slider-images > img');
+    if (!isAuto) {
+        clearInterval(autoSlider);
+        loadSlider(slider);
     }
-    
-    // Eğer o bölümde hiçbir resim yoksa, hata vermemesi için işlemi sessizce durdur
-    if (slides.length === 0) return; 
 
-    // Aktif olan slaytı bul
-    let index = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
-    if (index === -1) index = 0; 
+    const slides = slider.querySelectorAll('.slide-item');
+    if (!slides.length) return;
 
-    // Slaytı değiştir
-    slides[index].classList.remove('active');
-    index = (index + direction + slides.length) % slides.length;
-    slides[index].classList.add('active');
+    const index = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+    const next = (index + direction + slides.length) % slides.length;
+    slides[index]?.classList.remove('active');
+    slides[next].classList.add('active');
 }
-function toggleOverlay(btn) {
-    const card = btn.closest('.oda-kart');
+
+function toggleOverlay(button) {
+    const card = button.closest('.oda-kart');
+    const openButton = card.querySelector('.detay-ac-btn');
     const overlay = card.querySelector('.oda-bilgi-overlay');
-    overlay.classList.toggle('active');
+    const isOpen = overlay.classList.toggle('active');
+
+    overlay.inert = !isOpen;
+    openButton.setAttribute('aria-expanded', String(isOpen));
+    const target = isOpen ? overlay.querySelector('.kapat-btn') : openButton;
+    target.focus({ preventScroll: true });
 }
-// Menü linklerine tıklandığında menüyü otomatik kapat
-document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-        const navToggle = document.getElementById('nav-toggle');
-        if (navToggle.checked) {
-            navToggle.checked = false; // Checkbox'ı kapatır, dolayısıyla menü gizlenir
-        }
+
+// Menü ve klavye erişimi
+const navToggle = document.getElementById('nav-toggle');
+const header = document.querySelector('.main-header');
+const navLinks = document.querySelectorAll('.nav-menu li > a');
+const sections = document.querySelectorAll('section[id]');
+
+document.querySelector('.nav-menu').addEventListener('click', event => {
+    if (event.target.closest('a')) navToggle.checked = false;
+});
+
+// Sabit menünün arkasında kalan başlıkları görünür konuma getir.
+function scrollToSection(section) {
+    const top = Math.max(0, section.offsetTop - header.offsetHeight);
+    window.scrollTo({ top });
+}
+
+document.querySelectorAll('.logo, .nav-menu li > a, .footer-nav a').forEach(link => {
+    link.addEventListener('click', event => {
+        const section = document.getElementById(link.hash.slice(1));
+        if (!section || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        scrollToSection(section);
     });
 });
 
-// Slider ve Overlay fonksiyonların aşağıda kalmaya devam etsin...
+window.addEventListener('load', () => {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section?.matches('section')) scrollToSection(section);
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        navToggle.checked = false;
+        document.querySelectorAll('.oda-bilgi-overlay.active .kapat-btn').forEach(toggleOverlay);
+    }
+    if (event.target.matches('[role="button"]') && ['Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        event.target.click();
+    }
+});
+
+function updateMenu() {
+    let current = 'anasayfa';
+    for (const section of sections) {
+        if (section.offsetTop > window.scrollY + 150) break;
+        current = section.id;
+    }
+
+    navLinks.forEach(link => {
+        const active = link.hash === '#' + current;
+        link.classList.toggle('active', active);
+    });
+}
+
+// Galeri
+
 let currentGalleryIndex = 0;
 const slides = document.querySelectorAll('.main-slide');
 const thumbs = document.querySelectorAll('.thumb');
 
 function showSlide(index) {
-    // Sınırları kontrol et
-    if (index >= slides.length) currentGalleryIndex = 0;
-    else if (index < 0) currentGalleryIndex = slides.length - 1;
-    else currentGalleryIndex = index;
+    if (!slides.length) return;
+    currentGalleryIndex = (index + slides.length) % slides.length;
+    const photo = slides[currentGalleryIndex];
 
-    // Tüm resimleri pasif yap
-    slides.forEach(s => s.classList.remove('active'));
-    thumbs.forEach(t => t.classList.remove('active'));
-
-    // Seçili resmi aktif yap
-    slides[currentGalleryIndex].classList.add('active');
-    thumbs[currentGalleryIndex].classList.add('active');
-    
-    // Küçük resmin otomatik odağa gelmesini sağlar
-    thumbs[currentGalleryIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    // İlk açılışta küçük önizlemeleri, seçimde orijinal fotoğrafı yükle.
+    loadOriginal(photo);
+    slides.forEach(slide => slide.classList.toggle('active', slide === photo));
+    thumbs.forEach((thumb, i) => thumb.classList.toggle('active', i === currentGalleryIndex));
+    thumbs[currentGalleryIndex]?.scrollIntoView({
+        behavior: 'smooth', block: 'nearest', inline: 'center'
+    });
 }
 
 function changeMainSlide(direction) {
     showSlide(currentGalleryIndex + direction);
 }
 
-function currentSlide(index) {
-    showSlide(index);
+thumbs.forEach((thumb, index) => {
+    thumb.addEventListener('click', () => showSlide(index));
+});
+
+// İletişim
+const phoneInput = document.getElementById('userPhone');
+let iti;
+
+function initPhoneInput() {
+    if (!phoneInput || !window.intlTelInput) return;
+    iti = window.intlTelInput(phoneInput, {
+        initialCountry: 'tr',
+        separateDialCode: true
+    });
 }
 
+function getContactMessage() {
+    const message = document.getElementById('userMessage').value.trim();
+    if (!message) {
+        alert('Lütfen bir mesaj yazın.');
+        return '';
+    }
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail');
+    if (!email.reportValidity()) return '';
+
+    let phone = phoneInput.value.trim();
+    if (phone && iti && !phone.startsWith('+') && !phone.startsWith('00')) {
+        const code = iti.getSelectedCountryData().dialCode;
+        phone = iti.getNumber() || (code ? '+' + code + ' ' + phone : phone);
+    }
+
+    return [
+        name && 'Ad soyad: ' + name,
+        email.value && 'E-posta: ' + email.value,
+        phone && 'Telefon: ' + phone,
+        message
+    ].filter(Boolean).join('\n');
+}
 
 function sendWhatsApp() {
-    const message = document.getElementById('userMessage').value;
-    const phone = "905336315400";
-    if (message.trim() === "") {
-        alert("Lütfen bir mesaj yazın.");
-        return;
-    }
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
+    const message = getContactMessage();
+    if (!message) return;
+    const url = `https://wa.me/905336315400?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function sendEmail() {
-    const message = document.getElementById('userMessage').value;
-    const email = "info@ozgehotel.com";
-    if (message.trim() === "") {
-        alert("Lütfen bir mesaj yazın.");
-        return;
-    }
-    const subject = encodeURIComponent("Otel Rezervasyon/Bilgi Talebi");
-    const mailtoLink = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(message)}`;
+    const message = getContactMessage();
+    if (!message) return;
+    const subject = encodeURIComponent('Otel Rezervasyon/Bilgi Talebi');
+    const mailtoLink = `mailto:info@ozgehotel.com?subject=${subject}&body=${encodeURIComponent(message)}`;
     window.location.href = mailtoLink;
 }
-window.addEventListener('scroll', () => {
-    let current = "";
-    const sections = document.querySelectorAll("section"); // Sayfadaki tüm section'ları bul
-    const navLinks = document.querySelectorAll(".nav-menu ul li a"); // Menüdeki linkleri bul
 
-    sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        
-        // Eğer sayfa o bölümün hizasındaysa (150px pay bırakıyoruz)
-        if (pageYOffset >= sectionTop - 150) {
-            current = section.getAttribute("id");
-        }
-    });
-
-    navLinks.forEach((link) => {
-        link.classList.remove("active"); // Önce hepsinden turunculuğu kaldır
-        if (link.getAttribute("href").includes(current)) {
-            link.classList.add("active"); // Sadece o anki bölüme turunculuk ekle
-        }
-    });
-});
+// Dil seçenekleri
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'tr',
+        includedLanguages: 'tr,en,de,ru',
+        autoDisplay: false
+    }, 'google_translate_element');
+}
 
 function translatePage(langCode, retryCount = 0) {
     const googleCombo = document.querySelector('.goog-te-combo');
-    
+
     if (googleCombo) {
         googleCombo.value = langCode;
         googleCombo.dispatchEvent(new Event('change'));
+    } else if (retryCount < 10) {
+        setTimeout(() => translatePage(langCode, retryCount + 1), 500);
     } else {
-        // En fazla 10 kez denesin (yaklaşık 5 saniye bekleme)
-        if (retryCount < 10) {
-            console.warn("Google Translate widget'ı bekleniyor...");
-            setTimeout(() => translatePage(langCode, retryCount + 1), 500);
-        } else {
-            // 10 denemeden sonra hala bulamadıysa sonsuz döngüye girmeden durur
-            console.error("Google Translate altyapısı yüklenemedi. Lütfen internet bağlantınızı kontrol edip sayfayı yenileyin.");
-        }
+        console.error('Google Translate yüklenemedi.');
     }
 }
+
+// Bölümleri kaydırma sırasında göster.
+// JavaScript çalışmadığında içerik görünür kalır.
+const reveals = document.querySelectorAll('[data-reveal]');
+reveals.forEach(section => section.classList.add('reveal'));
 
 function reveal() {
-    var reveals = document.querySelectorAll(".reveal");
-    for (var i = 0; i < reveals.length; i++) {
-        var windowHeight = window.innerHeight;
-        var elementTop = reveals[i].getBoundingClientRect().top;
-        var elementVisible = 150; // Bölümün ne kadar görünmesi gerektiğini belirler
-        
-        if (elementTop < windowHeight - elementVisible) {
-            reveals[i].classList.add("active");
+    for (const section of reveals) {
+        if (section.getBoundingClientRect().top < window.innerHeight - 150) {
+            section.classList.add('active');
         }
     }
 }
 
-window.addEventListener("scroll", reveal);
-
-// Sayfa ilk açıldığında da çalışması için (en üstteki bölümler için):
+window.addEventListener('scroll', reveal, { passive: true });
+window.addEventListener('scroll', updateMenu, { passive: true });
+window.addEventListener('resize', reveal);
 reveal();
 
+// Misafir yorumları
 
 const googleYorumlari = [
-    { isim: "Tuba Altun", yorum: "15 senedir geliyoruz güzel küçük bir aile işletmesi çalışanlar güleryüzlü ve odaların temizliği güzeldi , akşam yemeği yok ama kahvaltısı lezzetli ve çeşitli huzurlu sakin bir tatil için güzel bir işletme", puan: "⭐⭐⭐⭐⭐" },
-    { isim: "Zeynep Özen", yorum: "Çıralı’da çok güzel bir tatil geçirdim. Odalar çok konforluydu, herkes güler yüzlü ve ilgiliydi çok memnun kaldım. Keyifli ve huzurlu bir tatil geçirmek isteyen herkese tavsiye ederim.", puan: "⭐⭐⭐⭐⭐" },
-    { isim: "Fly Yoga", yorum: "Прекрасное уютное место!И очень душевные хозяева, вкусные завтраки и супер йога зал", puan: "⭐⭐⭐⭐⭐" },
-    { isim: "Claudia Kostka", yorum: "Cirali, für mich die schönste Bucht am Mittelmeer und das Özge-Hotel eine traumhafte Oase - 5 Minuten vom Meer. Bungalows in einem Garten mit Obstbäumen, Palmen und Blumen geführt von einer bezauberten Familie. Das reichhaltige Frühstück besteht aus im Garten gereiften Gemüse, selbst hergestellter Marmelade und anderen Leckereien. Wunderbar. Das Paradis!", puan: "⭐⭐⭐⭐⭐" },
-    { isim: "Wilma Busker", yorum: "For nature, peace and a quiet place you must visit Özge Hotel & Bungalows. Clean bungalows in a beautiful garden and on walking distance of a lovely beach. Very friendly owners and staff. After one visit you want to return every year!", puan: "⭐⭐⭐⭐⭐" },
+    {
+        isim: "Tuba Altun",
+        yorum: "15 senedir geliyoruz güzel küçük bir aile işletmesi çalışanlar güleryüzlü ve odaların temizliği güzeldi , akşam yemeği yok ama kahvaltısı lezzetli ve çeşitli huzurlu sakin bir tatil için güzel bir işletme",
+        puan: "⭐⭐⭐⭐⭐"
+    },
+    {
+        isim: "Zeynep Özen",
+        yorum: "Çıralı’da çok güzel bir tatil geçirdim. Odalar çok konforluydu, herkes güler yüzlü ve ilgiliydi çok memnun kaldım. Keyifli ve huzurlu bir tatil geçirmek isteyen herkese tavsiye ederim.",
+        puan: "⭐⭐⭐⭐⭐"
+    },
+    {
+        isim: "Fly Yoga",
+        yorum: "Прекрасное уютное место!И очень душевные хозяева, вкусные завтраки и супер йога зал",
+        puan: "⭐⭐⭐⭐⭐"
+    },
+    {
+        isim: "Claudia Kostka",
+        yorum: "Cirali, für mich die schönste Bucht am Mittelmeer und das Özge-Hotel eine traumhafte Oase - 5 Minuten vom Meer. Bungalows in einem Garten mit Obstbäumen, Palmen und Blumen geführt von einer bezauberten Familie. Das reichhaltige Frühstück besteht aus im Garten gereiften Gemüse, selbst hergestellter Marmelade und anderen Leckereien. Wunderbar. Das Paradis!",
+        puan: "⭐⭐⭐⭐⭐"
+    },
+    {
+        isim: "Wilma Busker",
+        yorum: "For nature, peace and a quiet place you must visit Özge Hotel & Bungalows. Clean bungalows in a beautiful garden and on walking distance of a lovely beach. Very friendly owners and staff. After one visit you want to return every year!",
+        puan: "⭐⭐⭐⭐⭐"
+    },
 ];
 
 function yorumlariGoster() {
     const container = document.getElementById('dynamic-reviews-container');
-    if(!container) return;
+    if (!container) return;
 
     // Yorum havuzunu karıştır ve ilk 3 tanesini al
     const secilenYorumlar = [...googleYorumlari]
