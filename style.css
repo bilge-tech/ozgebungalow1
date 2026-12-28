@@ -244,3 +244,24 @@ body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; top: 0px !impo
     .side-item { width: 42px; height: 42px; }
     .side-tooltip { display: none; }
 }
+/* Sabit simgelerin sağında metin ve dokunma alanları için 10 px boşluk. */
+@media screen and (max-width: 1050px) {
+    :root { --simge-pay: calc(15px + 50px + 10px); }
+    section > .container, .main-footer { padding-left: var(--simge-pay); }
+    .footer-grid { padding-left: 0; }
+    .footer-bottom { padding-right: 20px; }
+    .reviews-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+    .masonry-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+    .contact-info, .contact-map, .owner-text { min-width: 0; }
+    .owner-text, .section-title, .review-card, .info-item, .footer-contact { overflow-wrap: anywhere; }
+}
+
+@media screen and (max-width: 600px) {
+    :root { --simge-pay: calc(15px + 42px + 10px); }
+    .info-card, .review-card { padding-inline: 16px; }
+    .info-item { gap: 8px; }
+}
+
+@media screen and (max-width: 360px) {
+    .section-title h2 { font-size: 9.5vw; }
+}
