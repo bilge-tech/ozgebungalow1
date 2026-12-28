@@ -1,39 +1,53 @@
 // Oda ve yoga fotoğrafları
 const roomSliders = document.querySelectorAll('.oda-slider');
 
-function loadOriginal(photo) {
+function loadPhoto(photo) {
     if (!photo.dataset.src) return;
+    if (photo.dataset.srcset) {
+        photo.srcset = photo.dataset.srcset;
+        delete photo.dataset.srcset;
+    }
     photo.src = photo.dataset.src;
     delete photo.dataset.src;
 }
 
-// Bölüm yaklaşana kadar görünmeyen kareler için büyük fotoğrafları indirme.
-function loadSlider(slider) {
-    slider.querySelectorAll('img[data-src]').forEach(loadOriginal);
+// Yalnızca ekrana yaklaşan kartın mevcut ve sonraki karesini hazırla.
+const nearby = new Set();
+function prepareSlides(slider) {
+    const active = slider.querySelector('.slide-item.active');
+    const next = active.nextElementSibling || active.parentElement.firstElementChild;
+    for (const frame of [active, next]) frame.querySelectorAll('img[data-src]').forEach(loadPhoto);
 }
 
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            loadSlider(entry.target);
-            observer.unobserve(entry.target);
+            const slider = entry.target.querySelector('.oda-slider');
+            if (entry.isIntersecting) {
+                nearby.add(slider);
+                prepareSlides(slider);
+            } else {
+                nearby.delete(slider);
+            }
         }
     }, { rootMargin: '350px' });
     roomSliders.forEach(slider => observer.observe(slider.closest('.oda-kart')));
 } else {
-    roomSliders.forEach(loadSlider);
+    roomSliders.forEach(slider => {
+        nearby.add(slider);
+        prepareSlides(slider);
+    });
 }
 
 const autoSlider = setInterval(() => {
-    roomSliders.forEach(slider => moveSlider(slider.querySelector('.next-btn'), 1, true));
+    if (document.hidden) return;
+    nearby.forEach(slider => moveSlider(slider.querySelector('.next-btn'), 1, true));
 }, 2000);
 
 function moveSlider(button, direction, isAuto = false) {
     const slider = button.closest('.oda-slider');
     if (!isAuto) {
         clearInterval(autoSlider);
-        loadSlider(slider);
     }
 
     const slides = slider.querySelectorAll('.slide-item');
@@ -43,6 +57,7 @@ function moveSlider(button, direction, isAuto = false) {
     const next = (index + direction + slides.length) % slides.length;
     slides[index]?.classList.remove('active');
     slides[next].classList.add('active');
+    prepareSlides(slider);
 }
 
 function toggleOverlay(button) {
@@ -80,7 +95,7 @@ document.querySelectorAll('.logo, .nav-menu li > a, .footer-nav a').forEach(link
         const section = document.getElementById(link.hash.slice(1));
         if (!section || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        if (location.hash !== link.hash) history.pushState(null, '', link.href);
         scrollToSection(section);
     });
 });
@@ -125,8 +140,8 @@ function showSlide(index) {
     currentGalleryIndex = (index + slides.length) % slides.length;
     const photo = slides[currentGalleryIndex];
 
-    // İlk açılışta küçük önizlemeleri, seçimde orijinal fotoğrafı yükle.
-    loadOriginal(photo);
+    // İlk açılışta küçük önizlemeleri, seçimde uygun boyuttaki fotoğrafı yükle.
+    loadPhoto(photo);
     slides.forEach(slide => slide.classList.toggle('active', slide === photo));
     thumbs.forEach((thumb, i) => thumb.classList.toggle('active', i === currentGalleryIndex));
     thumbs[currentGalleryIndex]?.scrollIntoView({

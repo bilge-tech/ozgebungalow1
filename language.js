@@ -50,7 +50,17 @@ function applyLanguage(code) {
     }
     const schema = document.querySelector('script[type="application/ld+json"]');
     const hotel = JSON.parse(schema.textContent);
+    const page = document.querySelector('link[hreflang="' + lang + '"]').href;
+    document.querySelector('link[rel="canonical"]').href = page;
+    document.querySelector('meta[property="og:url"]').content = page;
+    hotel.url = page;
     hotel.description = translate('hotelDescription');
+    ['wifi', 'beachChairs', 'yogaMats'].forEach((key, i) => {
+        hotel.amenityFeature[i].name = translate(key);
+    });
+    ['standard', 'family', 'yoga'].forEach((key, i) => {
+        hotel.containsPlace[i].name = translate(key);
+    });
     schema.textContent = JSON.stringify(hotel);
     const map = document.querySelector('.contact-map iframe');
     const url = new URL(map.src);
@@ -65,23 +75,50 @@ function applyLanguage(code) {
 }
 
 function initLanguage() {
-    function fromUrl() {
-        applyLanguage(new URLSearchParams(location.search).get('lang'));
+    const offline = location.protocol === 'file:';
+    const initial = document.documentElement.lang;
+    const links = document.querySelectorAll('[data-language]');
+    const paths = new Map();
+    for (const link of links) paths.set(link.dataset.language, new URL(link.href).pathname);
+
+    // Dil değişse de sonradan yüklenen görseller ilk HTML dosyasına göre çözülür.
+    if (!offline) {
+        const base = document.createElement('base');
+        base.href = new URL('.', location.href).href;
+        document.head.prepend(base);
     }
-    for (const button of document.querySelectorAll('[data-language]')) {
-        button.addEventListener('click', event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            const lang = button.dataset.language;
-            applyLanguage(lang);
-            const url = new URL(location.href);
-            if (lang === 'tr') url.searchParams.delete('lang');
+    const anchors = document.querySelectorAll('a[href^="#"]');
+
+    function select(lang) {
+        const url = new URL(location.href);
+        if (offline) {
+            if (lang === initial) url.searchParams.delete('lang');
             else url.searchParams.set('lang', lang);
+        } else {
+            url.pathname = paths.get(lang);
+            url.searchParams.delete('lang');
+        }
+        if (url.href !== location.href) {
             try {
                 history.replaceState(history.state, '', url);
             } catch {
-                // Bazı tarayıcılar file:// adresinin değiştirilmesine izin vermez.
+                if (!offline) return location.assign(url);
             }
+        }
+        for (const anchor of anchors) anchor.href = url.pathname + url.search + anchor.hash;
+        applyLanguage(lang);
+    }
+
+    function fromUrl() {
+        const legacy = new URLSearchParams(location.search).get('lang');
+        const current = [...paths].find(([, path]) => path === location.pathname);
+        select(paths.has(legacy) ? legacy : current?.[0] || initial);
+    }
+    for (const link of links) {
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            select(link.dataset.language);
         });
     }
     window.addEventListener('popstate', fromUrl);

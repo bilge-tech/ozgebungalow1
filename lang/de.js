@@ -1,6 +1,6 @@
 window.siteLanguages = window.siteLanguages || {};
 window.siteLanguages.de = {
-    "title": "Özge Bungalow in Çıralı | Erholung in der Natur",
+    "title": "Bungalows in Çıralı in Strandnähe | Özge Bungalow",
     "call": "Anrufen",
     "home": "Start",
     "about": "Über uns",
@@ -16,7 +16,7 @@ window.siteLanguages.de = {
     "reviews": "Stimmen unserer Gäste",
     "reviewsSubtitle": "Erlebnisse unserer Gäste auf Google Maps",
     "readReviews": "Bewertungen auf Google Maps lesen",
-    "accommodation": "Unsere Bungalows",
+    "accommodation": "Bungalows in Çıralı",
     "standard": "Standardzimmer",
     "details": "Details",
     "features": "Ausstattung",
@@ -100,7 +100,7 @@ window.siteLanguages.de = {
     "message": "Nachricht",
     "hint": "Ihre Nachricht (Zeitraum, Gästezahl usw.)",
     "map": "Lage von Özge Bungalow in Çıralı",
-    "description": "13 freistehende Holzbungalows in einem 6.000 m² großen Garten in Çıralı, Antalya. Das Meer ist zu Fuß erreichbar. Entdecken Sie unsere Standard- und Familienzimmer und nehmen Sie Kontakt auf.",
+    "description": "Urlaub in Çıralı bei Antalya in einem von 13 Holzbungalows, nur einen Spaziergang vom Strand entfernt. Standard- und Familienzimmer, 80 m² Yogaraum für Gruppen.",
     "hotelDescription": "Ruhiger Bungalowurlaub zwischen Orangen- und Zitronenbäumen in Çıralı, Antalya, nur einen Spaziergang vom Meer entfernt.",
     "tuba": "Wir kommen seit 15 Jahren hierher. Ein schöner kleiner Familienbetrieb mit freundlichen Mitarbeitern. Die Zimmer waren sehr sauber. Abendessen gibt es nicht, aber das Frühstück ist lecker und abwechslungsreich. Ein schöner Ort für einen ruhigen, erholsamen Urlaub.",
     "zeynep": "Ich hatte einen wunderschönen Urlaub in Çıralı. Die Zimmer waren sehr komfortabel und alle waren freundlich und aufmerksam. Ich war rundum zufrieden. Ich kann es allen empfehlen, die einen schönen, ruhigen Urlaub verbringen möchten.",
@@ -112,5 +112,8 @@ window.siteLanguages.de = {
     "sender": "Name:",
     "subject": "Buchungs- oder Informationsanfrage",
     "translated": "Übersetzung",
-    "dial": "Ländervorwahl"
+    "dial": "Ländervorwahl",
+    "wifi": "Kostenloses WLAN",
+    "beachChairs": "Liegen und Sonnenschirme am Strand",
+    "yogaMats": "Kostenlose Yogamatten"
 };

@@ -1,6 +1,6 @@
 window.siteLanguages = window.siteLanguages || {};
 window.siteLanguages.en = {
-    "title": "Özge Bungalow in Çıralı | A peaceful stay in nature",
+    "title": "Bungalows in Çıralı near the beach | Özge Bungalow",
     "call": "Call us",
     "home": "Home",
     "about": "About us",
@@ -16,7 +16,7 @@ window.siteLanguages.en = {
     "reviews": "What our guests say",
     "reviewsSubtitle": "Experiences our guests shared on Google Maps",
     "readReviews": "Read our reviews on Google Maps",
-    "accommodation": "Our bungalows",
+    "accommodation": "Bungalows in Çıralı",
     "standard": "Standard room",
     "details": "View details",
     "features": "Room amenities",
@@ -100,7 +100,7 @@ window.siteLanguages.en = {
     "message": "Message",
     "hint": "Your message (dates, number of guests, etc.)",
     "map": "Location of Özge Bungalow in Çıralı",
-    "description": "Stay in one of 13 detached wooden bungalows in a 6,000 m² garden within walking distance of the sea in Çıralı, Antalya. Explore our standard and family rooms and get in touch.",
+    "description": "Stay in one of 13 wooden bungalows in Çıralı, Antalya, a short walk from the beach. Choose a standard or family room, or book our 80 m² yoga studio for your group.",
     "hotelDescription": "A peaceful bungalow holiday among orange and lemon trees, a short walk from the sea in Çıralı, Antalya.",
     "tuba": "We’ve been coming here for 15 years. It’s a lovely little family business. The staff are friendly and the rooms were nice and clean. They don’t serve dinner, but breakfast is delicious with plenty of choice. A lovely place for a quiet, peaceful holiday.",
     "zeynep": "I had a wonderful holiday in Çıralı. The rooms were very comfortable and everyone was friendly and attentive. I was really happy with my stay. I’d recommend it to anyone looking for a pleasant, peaceful holiday.",
@@ -112,5 +112,8 @@ window.siteLanguages.en = {
     "sender": "Full name:",
     "subject": "Hotel booking or information request",
     "translated": "Translation",
-    "dial": "Country code"
+    "dial": "Country code",
+    "wifi": "Free Wi-Fi",
+    "beachChairs": "Sun loungers and parasols on the beach",
+    "yogaMats": "Free yoga mats"
 };

@@ -112,5 +112,8 @@ window.siteLanguages.tr = {
     "sender": "Ad soyad:",
     "subject": "Otel Rezervasyon/Bilgi Talebi",
     "translated": "Çeviri",
-    "dial": "Ülke kodu"
+    "dial": "Ülke kodu",
+    "wifi": "Ücretsiz Wi-Fi",
+    "beachChairs": "Sahilde şezlong ve şemsiye",
+    "yogaMats": "Ücretsiz yoga matları"
 };
