@@ -265,3 +265,7 @@ body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; top: 0px !impo
 @media screen and (max-width: 360px) {
     .section-title h2 { font-size: 9.5vw; }
 }
+
+/* Yalnızca detay panelindeki başlık ve özellikler */
+.oda-bilgi-overlay h3 { text-align: center; }
+.oda-bilgi-overlay .ozellik-listesi { align-self: center; max-width: 100%; }

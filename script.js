@@ -51,6 +51,8 @@ function toggleOverlay(button) {
     const overlay = card.querySelector('.oda-bilgi-overlay');
     const isOpen = overlay.classList.toggle('active');
 
+    card.querySelector('.slider-nav').hidden = isOpen;
+    card.querySelector('.oda-slider').inert = isOpen;
     overlay.inert = !isOpen;
     openButton.setAttribute('aria-expanded', String(isOpen));
     const target = isOpen ? overlay.querySelector('.kapat-btn') : openButton;
