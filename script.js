@@ -150,18 +150,25 @@ function initPhoneInput() {
     if (!phoneInput || !window.intlTelInput) return;
     iti = window.intlTelInput(phoneInput, {
         initialCountry: 'tr',
-        separateDialCode: true
+        separateDialCode: true,
+        localizedCountries: countryNames()
     });
+    updateCountryLabels();
 }
+
+document.getElementById('userEmail').addEventListener('input', event => {
+    event.target.setCustomValidity('');
+});
 
 function getContactMessage() {
     const message = document.getElementById('userMessage').value.trim();
     if (!message) {
-        alert('Lütfen bir mesaj yazın.');
+        alert(translate('missing'));
         return '';
     }
     const name = document.getElementById('userName').value.trim();
     const email = document.getElementById('userEmail');
+    email.setCustomValidity(email.validity.typeMismatch ? translate('invalid') : '');
     if (!email.reportValidity()) return '';
 
     let phone = phoneInput.value.trim();
@@ -171,9 +178,9 @@ function getContactMessage() {
     }
 
     return [
-        name && 'Ad soyad: ' + name,
-        email.value && 'E-posta: ' + email.value,
-        phone && 'Telefon: ' + phone,
+        name && translate('sender') + ' ' + name,
+        email.value && translate('email') + ' ' + email.value,
+        phone && translate('phone') + ' ' + phone,
         message
     ].filter(Boolean).join('\n');
 }
@@ -188,31 +195,9 @@ function sendWhatsApp() {
 function sendEmail() {
     const message = getContactMessage();
     if (!message) return;
-    const subject = encodeURIComponent('Otel Rezervasyon/Bilgi Talebi');
+    const subject = encodeURIComponent(translate('subject'));
     const mailtoLink = `mailto:info@ozgehotel.com?subject=${subject}&body=${encodeURIComponent(message)}`;
     window.location.href = mailtoLink;
-}
-
-// Dil seçenekleri
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'tr',
-        includedLanguages: 'tr,en,de,ru',
-        autoDisplay: false
-    }, 'google_translate_element');
-}
-
-function translatePage(langCode, retryCount = 0) {
-    const googleCombo = document.querySelector('.goog-te-combo');
-
-    if (googleCombo) {
-        googleCombo.value = langCode;
-        googleCombo.dispatchEvent(new Event('change'));
-    } else if (retryCount < 10) {
-        setTimeout(() => translatePage(langCode, retryCount + 1), 500);
-    } else {
-        console.error('Google Translate yüklenemedi.');
-    }
 }
 
 // Bölümleri kaydırma sırasında göster.
@@ -235,51 +220,35 @@ reveal();
 
 // Misafir yorumları
 
-const googleYorumlari = [
-    {
-        isim: "Tuba Altun",
-        yorum: "15 senedir geliyoruz güzel küçük bir aile işletmesi çalışanlar güleryüzlü ve odaların temizliği güzeldi , akşam yemeği yok ama kahvaltısı lezzetli ve çeşitli huzurlu sakin bir tatil için güzel bir işletme",
-        puan: "⭐⭐⭐⭐⭐"
-    },
-    {
-        isim: "Zeynep Özen",
-        yorum: "Çıralı’da çok güzel bir tatil geçirdim. Odalar çok konforluydu, herkes güler yüzlü ve ilgiliydi çok memnun kaldım. Keyifli ve huzurlu bir tatil geçirmek isteyen herkese tavsiye ederim.",
-        puan: "⭐⭐⭐⭐⭐"
-    },
-    {
-        isim: "Fly Yoga",
-        yorum: "Прекрасное уютное место!И очень душевные хозяева, вкусные завтраки и супер йога зал",
-        puan: "⭐⭐⭐⭐⭐"
-    },
-    {
-        isim: "Claudia Kostka",
-        yorum: "Cirali, für mich die schönste Bucht am Mittelmeer und das Özge-Hotel eine traumhafte Oase - 5 Minuten vom Meer. Bungalows in einem Garten mit Obstbäumen, Palmen und Blumen geführt von einer bezauberten Familie. Das reichhaltige Frühstück besteht aus im Garten gereiften Gemüse, selbst hergestellter Marmelade und anderen Leckereien. Wunderbar. Das Paradis!",
-        puan: "⭐⭐⭐⭐⭐"
-    },
-    {
-        isim: "Wilma Busker",
-        yorum: "For nature, peace and a quiet place you must visit Özge Hotel & Bungalows. Clean bungalows in a beautiful garden and on walking distance of a lovely beach. Very friendly owners and staff. After one visit you want to return every year!",
-        puan: "⭐⭐⭐⭐⭐"
-    },
-];
+const reviews = [
+    { name: 'Tuba Altun', key: 'tuba', original: 'tr' },
+    { name: 'Zeynep Özen', key: 'zeynep', original: 'tr' },
+    { name: 'Fly Yoga', key: 'fly', original: 'ru' },
+    { name: 'Claudia Kostka', key: 'claudia', original: 'de' },
+    { name: 'Wilma Busker', key: 'wilma', original: 'en' }
+].sort(() => 0.5 - Math.random()).slice(0, 3);
 
-function yorumlariGoster() {
+function renderReviews() {
     const container = document.getElementById('dynamic-reviews-container');
-    if (!container) return;
-
-    // Yorum havuzunu karıştır ve ilk 3 tanesini al
-    const secilenYorumlar = [...googleYorumlari]
-        .sort(() => 0.5 - Math.random())
-        .slice(0, 3);
-
-    container.innerHTML = secilenYorumlar.map(item => `
-        <div class="review-card">
-            <div class="stars">${item.puan}</div>
-            <p>"${item.yorum}"</p>
-            <span class="reviewer">- ${item.isim}</span>
-        </div>
-    `).join('');
+    container.replaceChildren();
+    for (const { name, key, original } of reviews) {
+        const card = document.createElement('div');
+        card.className = 'review-card';
+        const stars = document.createElement('div');
+        stars.className = 'stars';
+        stars.textContent = '⭐⭐⭐⭐⭐';
+        const quote = document.createElement('p');
+        quote.textContent = '"' + translate(key) + '"';
+        const reviewer = document.createElement('span');
+        reviewer.className = 'reviewer';
+        reviewer.textContent = '- ' + name;
+        if (original !== document.documentElement.lang) {
+            quote.title = window.siteLanguages[original][key];
+            reviewer.textContent += ' (' + translate('translated') + ')';
+        }
+        card.append(stars, quote, reviewer);
+        container.append(card);
+    }
 }
 
-// Sayfa yüklendiğinde yorumları getir
-document.addEventListener('DOMContentLoaded', yorumlariGoster);
+initLanguage();
