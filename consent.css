@@ -1,0 +1,38 @@
+#cookie-settings {
+    margin-top: 8px;
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: underline;
+}
+#cookie-notice {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10000;
+    width: min(400px, calc(100% - 32px));
+    max-height: 75vh;
+    overflow: auto;
+    padding: 18px;
+    border-radius: 15px;
+    background: white;
+    color: var(--dark-green);
+    box-shadow: 0 3px 24px #0003;
+    font-size: 14px;
+    line-height: 1.45;
+}
+#cookie-notice p { margin: 6px 0; color: #444; }
+#cookie-notice a { color: inherit; }
+#cookie-notice div { display: flex; gap: 10px; margin-top: 12px; }
+#cookie-notice button {
+    flex: 1;
+    min-height: 44px;
+    background: var(--dark-green);
+    color: white;
+    font: inherit;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}

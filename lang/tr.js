@@ -115,5 +115,10 @@ window.siteLanguages.tr = {
     "dial": "Ülke kodu",
     "wifi": "Ücretsiz Wi-Fi",
     "beachChairs": "Sahilde şezlong ve şemsiye",
-    "yogaMats": "Ücretsiz yoga matları"
+    "yogaMats": "Ücretsiz yoga matları",
+    "cookies": "Çerez tercihleri",
+    "analyticsInfo": "İzin verirseniz Google Analytics çerezleriyle sayfa ziyaretlerini, dil seçimlerini ve tıklamaları ölçeriz. Tercihinizi sayfanın altından değiştirebilirsiniz.",
+    "decline": "Reddet",
+    "accept": "Kabul et",
+    "googlePrivacy": "Google gizlilik politikası"
 };

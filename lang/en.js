@@ -115,5 +115,10 @@ window.siteLanguages.en = {
     "dial": "Country code",
     "wifi": "Free Wi-Fi",
     "beachChairs": "Sun loungers and parasols on the beach",
-    "yogaMats": "Free yoga mats"
+    "yogaMats": "Free yoga mats",
+    "cookies": "Cookie settings",
+    "analyticsInfo": "With your permission, we use Google Analytics cookies to measure page visits, language choices and clicks. You can change your choice in the footer.",
+    "decline": "Decline",
+    "accept": "Accept",
+    "googlePrivacy": "Google Privacy Policy"
 };

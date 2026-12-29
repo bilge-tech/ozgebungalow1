@@ -115,5 +115,10 @@ window.siteLanguages.de = {
     "dial": "Ländervorwahl",
     "wifi": "Kostenloses WLAN",
     "beachChairs": "Liegen und Sonnenschirme am Strand",
-    "yogaMats": "Kostenlose Yogamatten"
+    "yogaMats": "Kostenlose Yogamatten",
+    "cookies": "Cookie-Einstellungen",
+    "analyticsInfo": "Mit Ihrer Zustimmung erfassen wir mit Google Analytics-Cookies Seitenaufrufe, Sprachwahl und Klicks. Sie können Ihre Auswahl unten auf der Seite ändern.",
+    "decline": "Ablehnen",
+    "accept": "Akzeptieren",
+    "googlePrivacy": "Datenschutzerklärung von Google"
 };

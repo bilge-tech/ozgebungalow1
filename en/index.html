@@ -98,6 +98,7 @@
             }
         </script>
         <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../consent.css">
     </head>
     <body>
 
@@ -275,7 +276,7 @@
                                 </div>
                                 <div class="oda-on-bilgi">
                                     <div class="oda-baslik" data-i18n="standard">Standard room</div>
-                                    <button class="detay-ac-btn" aria-expanded="false" onclick="toggleOverlay(this)" data-i18n="details">View details</button>
+                                    <button class="detay-ac-btn" data-detail="standard_room" aria-expanded="false" onclick="toggleOverlay(this)" data-i18n="details">View details</button>
                                 </div>
                             </div>
                             <div class="oda-bilgi-overlay" inert>
@@ -314,7 +315,7 @@
                                 </div>
                                 <div class="oda-on-bilgi">
                                     <div class="oda-baslik" data-i18n="family">Family room</div>
-                                    <button class="detay-ac-btn" aria-expanded="false" onclick="toggleOverlay(this)" data-i18n="details">View details</button>
+                                    <button class="detay-ac-btn" data-detail="family_room" aria-expanded="false" onclick="toggleOverlay(this)" data-i18n="details">View details</button>
                                 </div>
                             </div>
                             <div class="oda-bilgi-overlay" inert>
@@ -368,7 +369,7 @@
                                 </div>
                                 <div class="oda-on-bilgi">
                                     <div class="oda-baslik" data-i18n="yoga">Yoga studio</div>
-                                    <button class="detay-ac-btn" aria-expanded="false" onclick="toggleOverlay(this)" data-i18n="details">View details</button>
+                                    <button class="detay-ac-btn" data-detail="yoga_studio" aria-expanded="false" onclick="toggleOverlay(this)" data-i18n="details">View details</button>
                                 </div>
                             </div>
                             <div class="oda-bilgi-overlay" inert>
@@ -624,8 +625,19 @@
             </div>
             <div class="footer-bottom">
                 <p data-i18n="copyright">© 2026 Çıralı Özge Hotel &amp; Bungalow. All rights reserved.</p>
+                <button type="button" id="cookie-settings" aria-controls="cookie-notice" data-i18n="cookies" hidden>Cookie settings</button>
             </div>
         </footer>
+
+        <aside id="cookie-notice" aria-labelledby="cookie-heading" hidden>
+            <strong id="cookie-heading" data-i18n="cookies">Cookie settings</strong>
+            <p data-i18n="analyticsInfo">With your permission, we use Google Analytics cookies to measure page visits, language choices and clicks. You can change your choice in the footer.</p>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" data-i18n="googlePrivacy">Google Privacy Policy</a>
+            <div>
+                <button type="button" data-choice="denied" data-i18n="decline">Decline</button>
+                <button type="button" data-choice="granted" data-i18n="accept">Accept</button>
+            </div>
+        </aside>
 
         <script src="../lang/tr.js"></script>
         <script src="../lang/en.js"></script>
@@ -633,6 +645,7 @@
         <script src="../lang/ru.js"></script>
         <script src="../language.js"></script>
         <script src="../script.js"></script>
+        <script src="../analytics.js"></script>
         <script async src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js" onload="initPhoneInput()"></script>
         <script async src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js" onload="iti?.handleUtils()"></script>
     </body>

@@ -118,7 +118,11 @@ function initLanguage() {
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
+            const previous = document.documentElement.lang;
             select(link.dataset.language);
+            if (previous !== document.documentElement.lang) {
+                window.siteAnalytics?.('language_change', { previous_language: previous });
+            }
         });
     }
     window.addEventListener('popstate', fromUrl);

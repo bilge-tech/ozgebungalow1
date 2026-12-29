@@ -72,6 +72,7 @@ function toggleOverlay(button) {
     openButton.setAttribute('aria-expanded', String(isOpen));
     const target = isOpen ? overlay.querySelector('.kapat-btn') : openButton;
     target.focus({ preventScroll: true });
+    if (isOpen) window.siteAnalytics?.(openButton.dataset.detail + '_view');
 }
 
 // Menü ve klavye erişimi
@@ -204,6 +205,7 @@ function sendWhatsApp() {
     const message = getContactMessage();
     if (!message) return;
     const url = `https://wa.me/905336315400?text=${encodeURIComponent(message)}`;
+    window.siteAnalytics?.('whatsapp_click', { source: 'form' });
     window.open(url, '_blank', 'noopener,noreferrer');
 }
 
@@ -212,6 +214,7 @@ function sendEmail() {
     if (!message) return;
     const subject = encodeURIComponent(translate('subject'));
     const mailtoLink = `mailto:info@ozgehotel.com?subject=${subject}&body=${encodeURIComponent(message)}`;
+    window.siteAnalytics?.('email_click', { source: 'form' });
     window.location.href = mailtoLink;
 }
 
