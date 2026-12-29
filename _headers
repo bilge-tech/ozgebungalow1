@@ -1,0 +1,13 @@
+# Sürümü dizinde olan telefon bileşeni
+/vendor/intl-tel-input-17.0.8/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Değişen fotoğraflarda yeni dosya adı kullanın. HTML ve JS her açılışta doğrulanır.
+/images/*
+  Cache-Control: public, max-age=86400
+/thumbs/*
+  Cache-Control: public, max-age=86400
+/icons/*
+  Cache-Control: public, max-age=86400
+/flags/*
+  Cache-Control: public, max-age=86400

@@ -6,7 +6,15 @@ const origin = 'https://ozgebungalow.com/';
 const languages = ['tr', 'en', 'de', 'ru'];
 const url = lang => origin + (lang === 'tr' ? '' : lang + '/');
 const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const source = fs.readFileSync('index.html', 'utf8');
+// Kapak fotoğrafı için tarayıcıya HTML gövdesinden önce aynı boyut seçeneklerini ver.
+const template = fs.readFileSync('index.html', 'utf8');
+const hero = template.match(/<img [^>]+data-alt="nature"[^>]*>/)[0];
+const candidates = hero.match(/ srcset="([^"]+)"/)[1];
+const sizes = hero.match(/ sizes="([^"]+)"/)[1];
+const source = template
+    .replace(/        <link rel="preload" as="image" imagesrcset=.*\n/, '')
+    .replace(/(<meta name="viewport"[^>]+>)/,
+        `$1\n        <link rel="preload" as="image" imagesrcset="${candidates}" imagesizes="${sizes}" fetchpriority="high">`);
 global.window = {};
 for (const lang of languages) require('../lang/' + lang + '.js');
 

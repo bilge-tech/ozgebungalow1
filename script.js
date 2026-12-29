@@ -1,3 +1,16 @@
+// Sayfa adresi dil değişiminde değişebilir. Dosyalar hep betiğin yanından yüklenir.
+const phoneAssets = new URL('vendor/intl-tel-input-17.0.8/', document.currentScript.src);
+
+function whenNear(element, callback, margin) {
+    if (!('IntersectionObserver' in window)) return callback();
+    const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        callback();
+    }, { rootMargin: margin + 'px' });
+    observer.observe(element);
+}
+
 // Oda ve yoga fotoğrafları
 const roomSliders = document.querySelectorAll('.oda-slider');
 
@@ -136,13 +149,21 @@ let currentGalleryIndex = 0;
 const slides = document.querySelectorAll('.main-slide');
 const thumbs = document.querySelectorAll('.thumb');
 
+whenNear(document.querySelector('.main-gallery-slider'), () => {
+    loadPhoto(slides[currentGalleryIndex]);
+}, 650);
+
 function showSlide(index) {
     if (!slides.length) return;
     currentGalleryIndex = (index + slides.length) % slides.length;
     const photo = slides[currentGalleryIndex];
 
     // İlk açılışta küçük önizlemeleri, seçimde uygun boyuttaki fotoğrafı yükle.
-    loadPhoto(photo);
+    if (photo.dataset.src) {
+        // Seçilen büyük dosya gelene kadar küçük önizlemeyi göster.
+        photo.src = thumbs[currentGalleryIndex].src;
+        loadPhoto(photo);
+    }
     slides.forEach(slide => slide.classList.toggle('active', slide === photo));
     thumbs.forEach((thumb, i) => thumb.classList.toggle('active', i === currentGalleryIndex));
     thumbs[currentGalleryIndex]?.scrollIntoView({
@@ -161,6 +182,41 @@ thumbs.forEach((thumb, index) => {
 // İletişim
 const phoneInput = document.getElementById('userPhone');
 let iti;
+
+// Ülke listesi ve numara araçları, iletişim alanına yaklaşınca yüklenir.
+let phoneReady;
+function loadPhoneInput() {
+    if (phoneReady) return phoneReady;
+    function asset(file, stylesheet = false) {
+        return new Promise((resolve, reject) => {
+            const node = document.createElement(stylesheet ? 'link' : 'script');
+            node.onload = resolve;
+            node.onerror = reject;
+            const url = new URL(file, phoneAssets).href;
+            if (stylesheet) {
+                node.rel = 'stylesheet';
+                node.href = url;
+                document.head.prepend(node);
+            } else {
+                node.src = url;
+                document.head.append(node);
+            }
+        });
+    }
+    phoneReady = Promise.all([
+        asset('css/intlTelInput.min.css', true),
+        asset('js/intlTelInput.min.js')
+    ]).then(initPhoneInput).catch(() => {
+        // Bir bağlantı hatasında alan düz metin olarak çalışmaya devam eder.
+        phoneReady = null;
+    });
+    asset('js/utils.js').then(() => iti?.handleUtils()).catch(() => {});
+    return phoneReady;
+}
+whenNear(phoneInput, loadPhoneInput, 1000);
+phoneInput.addEventListener('focus', loadPhoneInput);
+document.querySelectorAll('a[href="#iletisim"]').forEach(link =>
+    link.addEventListener('click', loadPhoneInput));
 
 function initPhoneInput() {
     if (!phoneInput || !window.intlTelInput) return;
