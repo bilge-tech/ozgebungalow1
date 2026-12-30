@@ -1,0 +1,20 @@
+{
+  "title": "Reiseführer für Çıralı",
+  "description": "Zwei Tage in Çıralı planen. Tipps für Anreise, Unterkunft, Strand und Wanderungen nach Olympos, zu den Flammen von Yanartaş und auf dem Lykischen Weg.",
+  "intro": "Wenn Sie zwei Tage in Çıralı haben, können Sie den ersten Vormittag am Strand und in Olympos verbringen und am nächsten Tag nach Yanartaş wandern. Wir, die Familie Şahin, empfangen hier seit 2007 Gäste. Für Ihren ersten Besuch haben wir die Ausflüge nach Ausgangspunkt geordnet.",
+  "back": "Zurück zum Abschnitt Çıralı auf der Startseite",
+  "map": "Özge Bungalow auf der Karte anzeigen",
+  "sources": "Offizielle Quellen zuletzt geprüft am",
+  "checked": "30. Dezember 2026",
+  "sections": {
+    "arrival": ["Anreise von Antalya nach Çıralı", "Folgen Sie den Schildern nach Çıralı und Yanartaş. Die Zufahrt zur Ausgrabungsstätte Olympos führt über eine andere Abzweigung. Mit dem Bus steigen Sie an der Abzweigung nach Çıralı aus und fahren mit dem Dolmuş, einem Kleinbus, ins Dorf. Bei später Ankunft erkundigen Sie sich vorab nach der letzten Fahrt."],
+    "beach": ["Der erste Morgen am Strand", "Beginnen Sie den Tag am Meer und spazieren Sie am Strand entlang nach Olympos. Wer es gemütlicher angehen möchte, kehrt in den Garten zurück und besucht die Ruinen an einem anderen Tag. Von Özge Bungalow erreichen Sie den Strand zu Fuß."],
+    "turtles": ["Nistplätze der Meeresschildkröten", "Am Strand von Çıralı legen Unechte Karettschildkröten ihre Eier ab. Halten Sie Abstand zu den geschützten Nestern. Berühren Sie weder Nester noch Jungtiere, verzichten Sie auf Blitzlicht und beachten Sie die Hinweisschilder."],
+    "olympos": ["Zu Fuß ins antike Olympos", "Von Çıralı aus gelangen Sie zu Fuß zur antiken Stadt. Folgen Sie dem Bach und suchen Sie nach den Resten der Brücke zwischen den beiden Ufern. Prüfen Sie bei einem späten Besuch auch die Uhrzeit des letzten Einlasses."],
+    "yanartas": ["Zweiter Tag: die Flammen von Yanartaş", "In Yanartaş, auch als Chimaira bekannt, brennt Erdgas, das aus Felsspalten austritt. Vom Eingang führen Steinstufen zwischen Bäumen bergauf. Für einen kürzeren Ausflug kehren Sie bei den Flammen um und nehmen denselben Weg zurück."],
+    "trail": ["Auf dem Lykischen Weg nach Ulupınar", "Für eine längere Wanderung bietet sich Etappe 11.01 an. Sie führt von Çıralı über Yanartaş weiter Richtung Ulupınar. Große Teile des Weges führen bergauf. Legen Sie vorher fest, wo Sie umkehren und wie Sie ins Dorf zurückkommen."],
+    "boat": ["Bootsausflüge zu den Buchten", "Fragen Sie den Anbieter nach Anlegestelle, Rückkehrzeit und geplanten Badestopps. Prüfen Sie bei Fahrten zur Ceneviz-Bucht oder nach Suluada, ob das Boot in Çıralı oder in einem anderen Hafen ablegt."],
+    "season": ["Welche Reisezeit passt zu Ihnen?", "Im Frühjahr und Herbst können Sie mehr Zeit für Wanderungen einplanen. Im Sommer empfehlen wir Aufstiege in den kühleren Stunden und eine Mittagspause im Garten. Im Winter sind die Tage kürzer. Planen Sie die Rückkehr bei Tageslicht und prüfen Sie Wetterbericht und aktuelle Weghinweise."],
+    "stay": ["Unterkunft in Çıralı finden", "Für Familien zählen der Fußweg zum Strand und die Bettenaufteilung. Für Yogagruppen ist die Nähe zum Übungsraum wichtig. Bei Özge Bungalow liegen 13 freistehende Holzbungalows und ein 80 m² großer Yogaraum im selben Garten."]
+  }
+}

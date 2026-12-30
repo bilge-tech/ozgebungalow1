@@ -1,0 +1,28 @@
+{
+  "ask": "Verfügbarkeit per WhatsApp anfragen",
+  "faq": "Häufige Fragen",
+  "yoga": {
+    "description": "Sie planen eine Yogareise nach Çıralı? Unser 80 m² großer Yogaraum und 13 Bungalows liegen im selben Garten. Fragen Sie nach freien Terminen für Ihre Gruppe.",
+    "title": "Yogaraum und Unterkunft für Gruppen in Çıralı",
+    "intro": "In Çıralı wohnt und übt Ihre Gruppe im selben Garten. Zwischen Orangen- und Zitronenbäumen liegen unser 80 m² großer Yogaraum aus Holz und 13 freistehende Bungalows.",
+    "back": "Zurück zum Yogabereich",
+    "message": "Hallo, sind der Yogaraum und … Bungalows vom … bis … für … Personen verfügbar? Was kostet die Raumnutzung und welche Zeiten sind frei?",
+    "questions": [
+      ["Wie reservieren wir den Raum für unsere Gruppe?", "Nennen Sie uns Ihre An- und Abreisedaten, die Gruppengröße, die gewünschte Zimmerzahl und Ihre Übungszeiten. Wir prüfen die Verfügbarkeit von Raum und Unterkunft gemeinsam."],
+      ["Müssen wir eigene Matten mitbringen?", "Unsere Yogamatten stehen kostenlos zur Verfügung. Teilen Sie uns die Teilnehmerzahl und die gewünschte Raumaufteilung mit. Dann klären wir die Mattenzahl, den Platzbedarf und die Raummiete."],
+      ["Ist der Raum für Aerial Yoga geeignet?", "Ja. Bitte stimmen Sie vor der endgültigen Planung den Ausrüstungsbedarf, die Gruppengröße und die Kursleitung mit uns ab."]
+    ]
+  },
+  "family": {
+    "description": "Familienurlaub in Çıralı in Strandnähe. Unser 30 m² großer Bungalow bietet ein Doppelbett und ein Etagenbett. Fotos ansehen und freie Termine anfragen.",
+    "title": "Familienbungalow mit Etagenbett in Çıralı",
+    "intro": "Unser 30 m² großer Holzbungalow für Familien ist nur einen Spaziergang vom Strand in Çıralı entfernt. Er bietet ein Doppelbett, ein Etagenbett, Klimaanlage und kostenloses WLAN.",
+    "back": "Zurück zu den Zimmern",
+    "message": "Hallo, ist der Familienbungalow mit Etagenbett vom … bis … für … Erwachsene und … Kinder frei? Wie hoch ist der Preis und ist das Frühstück inbegriffen?",
+    "questions": [
+      ["Wie unterscheidet sich das Familienzimmer vom Standardzimmer?", "Beide Zimmer haben ein Doppelbett. Im Standardzimmer gibt es einen Sessel, im Familienzimmer ein Etagenbett mit getrennten Schlafplätzen für die Kinder."],
+      ["Passt die Bettenaufteilung zu unserer Familie?", "Teilen Sie uns die Anzahl der Erwachsenen und das Alter der Kinder mit. Wir klären, ob das Etagenbett geeignet ist und bei Bedarf ein Babybett zur Verfügung steht."],
+      ["Ist das Frühstück im Preis enthalten?", "Mit Ihren Reisedaten und der Personenzahl können wir den Zimmerpreis nennen und bestätigen, ob das Frühstück im Angebot enthalten ist."]
+    ]
+  }
+}

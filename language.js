@@ -61,6 +61,9 @@ function applyLanguage(code) {
     ['standard', 'family', 'yoga'].forEach((key, i) => {
         hotel.containsPlace[i].name = translate(key);
     });
+    const [standard, family] = hotel.containsPlace;
+    standard.bed = [translate('bed')];
+    family.bed = [translate('bed'), translate('bunk')];
     schema.textContent = JSON.stringify(hotel);
     const map = document.querySelector('.contact-map iframe');
     const url = new URL(map.src);
@@ -106,6 +109,10 @@ function initLanguage() {
             }
         }
         for (const anchor of anchors) anchor.href = url.pathname + url.search + anchor.hash;
+        for (const link of document.querySelectorAll('[data-topic-link]')) {
+            const target = window.siteLanguages[lang][link.dataset.topicLink + 'Path'];
+            link.href = new URL(target + link.hash, new URL(paths.get(lang), location.href)).href;
+        }
         applyLanguage(lang);
     }
 

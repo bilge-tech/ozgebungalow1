@@ -14,14 +14,9 @@ function whenNear(element, callback, margin) {
 // Oda ve yoga fotoğrafları
 const roomSliders = document.querySelectorAll('.oda-slider');
 
+// Gerçek kaynak img üzerinde kalır. Yalnızca etkin karede önizlemeyi kaldır.
 function loadPhoto(photo) {
-    if (!photo.dataset.src) return;
-    if (photo.dataset.srcset) {
-        photo.srcset = photo.dataset.srcset;
-        delete photo.dataset.srcset;
-    }
-    photo.src = photo.dataset.src;
-    delete photo.dataset.src;
+    photo.closest('picture')?.querySelector('source')?.remove();
 }
 
 // Yalnızca ekrana yaklaşan kartın mevcut ve sonraki karesini hazırla.
@@ -29,7 +24,7 @@ const nearby = new Set();
 function prepareSlides(slider) {
     const active = slider.querySelector('.slide-item.active');
     const next = active.nextElementSibling || active.parentElement.firstElementChild;
-    for (const frame of [active, next]) frame.querySelectorAll('img[data-src]').forEach(loadPhoto);
+    for (const frame of [active, next]) frame.querySelectorAll('picture img').forEach(loadPhoto);
 }
 
 if ('IntersectionObserver' in window) {
@@ -83,7 +78,7 @@ function toggleOverlay(button) {
     card.querySelector('.oda-slider').inert = isOpen;
     overlay.inert = !isOpen;
     openButton.setAttribute('aria-expanded', String(isOpen));
-    const target = isOpen ? overlay.querySelector('.kapat-btn') : openButton;
+    const target = isOpen ? overlay.querySelector('a, .kapat-btn') : openButton;
     target.focus({ preventScroll: true });
     if (isOpen) window.siteAnalytics?.(openButton.dataset.detail + '_view');
 }
@@ -159,11 +154,7 @@ function showSlide(index) {
     const photo = slides[currentGalleryIndex];
 
     // İlk açılışta küçük önizlemeleri, seçimde uygun boyuttaki fotoğrafı yükle.
-    if (photo.dataset.src) {
-        // Seçilen büyük dosya gelene kadar küçük önizlemeyi göster.
-        photo.src = thumbs[currentGalleryIndex].src;
-        loadPhoto(photo);
-    }
+    loadPhoto(photo);
     slides.forEach(slide => slide.classList.toggle('active', slide === photo));
     thumbs.forEach((thumb, i) => thumb.classList.toggle('active', i === currentGalleryIndex));
     thumbs[currentGalleryIndex]?.scrollIntoView({
