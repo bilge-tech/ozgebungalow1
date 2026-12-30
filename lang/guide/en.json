@@ -1,0 +1,20 @@
+{
+  "title": "Çıralı Travel Guide",
+  "description": "Plan two days in Çıralı, Türkiye. Find out how to get here, where to stay and how to walk to Olympos, the flames of Yanartaş and the Lycian Way.",
+  "intro": "With two days in Çıralı, spend one morning on the beach and in ancient Olympos, and the next exploring Yanartaş. Our family, the Şahins, has welcomed guests here since 2007. We’ve grouped the walks by starting point to help you plan your first visit.",
+  "back": "Back to Çıralı on the home page",
+  "map": "Find Özge Bungalow on the map",
+  "sources": "Official sources last checked",
+  "checked": "30 December 2026",
+  "sections": {
+    "arrival": ["Getting to Çıralı from Antalya", "Follow the signs for Çıralı and Yanartaş. The road to the vehicle entrance for the Olympos ruins is a different turn. By bus, get off at the Çıralı junction and take a local minibus (dolmuş) into the village. Check the last departure before travelling if you expect to arrive late."],
+    "beach": ["First morning on Çıralı Beach", "Start by the water, then follow the shore towards Olympos for a visit to the ruins. If you prefer a slower morning, return to the garden and save the ruins for another day. The beach is within walking distance of Özge Bungalow."],
+    "turtles": ["Loggerhead turtle nests", "Loggerhead turtles nest on Çıralı Beach. Give protected nests plenty of space, avoid flash photography and leave hatchlings and nests untouched. Follow the signs on the beach."],
+    "olympos": ["Walking to ancient Olympos", "You can reach the archaeological site on foot from Çıralı. Follow the stream and look for the remains of the bridge that once connected the two banks. For a late visit, check the last admission time as well as closing time."],
+    "yanartas": ["Day two: the flames of Yanartaş", "At Yanartaş, also known as the Chimaera, natural gas burns in cracks in the rocks. From the entrance, stone steps climb through the trees. For a shorter outing, turn back at the flames and return the way you came."],
+    "trail": ["The Lycian Way towards Ulupınar", "For a longer hike, section 11.01 of the Lycian Way continues from Çıralı via Yanartaş towards Ulupınar. Much of the route is uphill. Choose a turnaround point and plan your return to the village before setting out."],
+    "boat": ["A day on the water", "Ask the operator which bays are on the itinerary, where to board and when you’ll be back. For Ceneviz Bay or Suluada, check whether your boat leaves from Çıralı or another harbour."],
+    "season": ["When to visit", "Allow more time for walking in spring and autumn. In summer, save climbs for the cooler hours and spend midday in the garden. Winter days are shorter, so plan to return before dark. Check the forecast and local trail notices before leaving."],
+    "stay": ["Where to stay in Çıralı", "For a family stay, compare the walk to the beach and the sleeping arrangements. For a retreat, consider how far the rooms are from the studio. At Özge Bungalow, 13 detached wooden bungalows and an 80 m² yoga studio share one garden."]
+  }
+}

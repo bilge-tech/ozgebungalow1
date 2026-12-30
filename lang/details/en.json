@@ -1,0 +1,29 @@
+{
+  "ask": "Check availability on WhatsApp",
+  "faq": "Frequently asked questions",
+  "yoga": {
+    "description": "Planning a yoga retreat in Çıralı, Türkiye? Explore our 80 m² studio and 13 on-site bungalows. Ask about group accommodation and studio availability.",
+    "searchTitle": "Yoga Retreat Venue in Çıralı, Türkiye",
+    "title": "Yoga Studio and Group Stays in Çıralı",
+    "intro": "Bring your group to practise and stay in the same garden in Çıralı. Our 80 m² wooden yoga studio and 13 detached bungalows sit among orange and lemon trees.",
+    "back": "Back to the yoga section",
+    "message": "Hello, could we book the yoga studio and … bungalows for … people from … to …? Please let me know the studio fee and available times.",
+    "questions": [
+      ["How do we reserve the studio for our group?", "Send your arrival and departure dates, group size and number of rooms. Include your preferred practice times so we can check the studio and rooms together."],
+      ["Should we bring our own mats?", "You can use our mats free of charge. Tell us how many people will be practising and how you plan to arrange the room so we can confirm the mat count, layout and studio fee."],
+      ["Is the studio suitable for aerial yoga?", "Yes. Before you finalise your programme, please check equipment needs, group size and instructor arrangements with us."]
+    ]
+  },
+  "family": {
+    "description": "Looking for a family bungalow in Çıralı? Our 30 m² bungalow near the beach has a double bed and a bunk bed. Ask about dates.",
+    "title": "Family Bungalow with Bunk Beds in Çıralı",
+    "intro": "Our 30 m² wooden family bungalow is a short walk from Çıralı Beach. It has a double bed, a bunk bed, air conditioning and free Wi-Fi.",
+    "back": "Back to rooms",
+    "message": "Hello, is your family bungalow with bunk beds available from … to … for … adults and … children? What is the rate and does it include breakfast?",
+    "questions": [
+      ["How does the family room differ from the standard room?", "Both rooms have a double bed. The standard room has an armchair, while the family room has a bunk bed so children can sleep separately."],
+      ["Will the sleeping arrangements suit our family?", "Tell us the number of adults and the children’s ages. We can check whether the bunk bed is suitable and whether a cot is available if you need one."],
+      ["Is breakfast included?", "Send us your dates and party size. We’ll confirm the room rate and whether your quote includes breakfast."]
+    ]
+  }
+}

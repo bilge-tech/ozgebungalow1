@@ -1,0 +1,45 @@
+/* Yalnızca oda ve salon sayfalarında yüklenir. */
+body { color: var(--dark-green); }
+nav { display: flex; gap: 6px; }
+nav a { display: grid; place-items: center; padding: 8px 5px; border-bottom: 3px solid transparent; }
+nav a[aria-current], nav a:hover { border-color: var(--logo-orange); }
+.return { display: inline-block; color: var(--dark-green); margin: 26px 0; font-weight: 600; text-underline-offset: 4px; }
+article { display: grid; grid-template-columns: 55% 1fr; align-items: center; gap: clamp(28px, 5vw, 72px); }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.photos img { width: 100%; height: auto; border-radius: 16px; }
+.photos img:first-child { grid-column: span 2; }
+h1 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.14; text-wrap: balance; }
+.info p, details p { color: #414a43; line-height: 1.75; margin: 18px 0; }
+.info ul { list-style: none; line-height: 1.55; }
+.info li { padding: 5px 0; }
+.info li::before { content: '✓'; color: #538429; margin-right: 10px; font-weight: 800; }
+.ask { display: inline-block; background: var(--dark-green); color: white; border-radius: 10px; padding: 15px 20px; font-weight: 700; text-decoration: none; margin-top: 22px; line-height: 1.45; }
+.ask:hover { background: #286346; }
+.questions { max-width: 810px; margin: clamp(44px, 7vw, 88px) auto 38px; }
+.questions h2 { text-align: center; font-size: 1.85rem; margin-bottom: 24px; }
+details { border-bottom: 1px solid #d2dfd4; }
+summary { cursor: pointer; padding: 19px 0; font-weight: 700; line-height: 1.45; }
+summary::marker { color: var(--logo-orange); }
+details p { margin-top: 0; }
+.questions .return { display: block; width: fit-content; }
+.main-footer { padding: 36px 16px 20px; line-height: 1.7; }
+.main-footer a { display: inline-block; color: white; margin: 8px; }
+.footer-bottom { color: #e0e9df; }
+@media (max-width: 750px) {
+    article { display: flex; flex-direction: column; gap: 18px; }
+    .photos { display: contents; }
+    .photos img:first-child { order: -1; }
+    .photos img:not(:first-child) { order: 1; }
+    .info { width: 100%; }
+    .return { margin: 18px 0; }
+    .ask { width: 100%; text-align: center; }
+}
+@media (max-width: 460px) {
+    .header-grid { padding: 0 10px; }
+    .main-logo { height: 39px; }
+    .logo-text { margin-left: 4px; }
+    .brand-name { font-size: 23px; }
+    .brand-sub { font-size: 7px; letter-spacing: .3px; }
+    nav { gap: 0; }
+    nav img { width: 25px; }
+}

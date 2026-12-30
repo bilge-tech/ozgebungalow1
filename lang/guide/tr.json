@@ -1,0 +1,20 @@
+{
+  "title": "Çıralı Gezi Rehberi",
+  "description": "Çıralı’ya nasıl gidilir, nerede kalınır? Sahil, Olimpos, Yanartaş ve Likya Yolu için yürüyüş önerileri ve iki günlük Çıralı planı.",
+  "intro": "Çıralı’da iki gününüz varsa bir sabahı sahile ve Olimpos’a, diğerini Yanartaş’a ayırabilirsiniz. Şahin ailesi olarak 2007’den beri misafirlerimizi burada ağırlıyoruz. İlk kez gelecekler için gezileri başlangıç noktalarına göre bir araya getirdik.",
+  "back": "Ana sayfada Çıralı bölümüne dön",
+  "map": "Özge Bungalow’u haritada aç",
+  "sources": "Resmî kaynaklar son kontrol tarihi",
+  "checked": "30 Aralık 2026",
+  "sections": {
+    "arrival": ["Çıralı’ya nasıl gidilir?", "Antalya’dan gelirken Çıralı ve Yanartaş yönünü izleyin. Olimpos Örenyeri’nin araç girişi farklı bir yol üzerinde. Otobüsle geliyorsanız Çıralı kavşağında inip köye giden dolmuşa geçebilirsiniz. Özellikle geç saatte varacaksanız son dolmuşu yola çıkmadan önce teyit edin."],
+    "beach": ["İlk sabah: Çıralı sahili", "Güne deniz kıyısında başlayın. Sonra sahilin Olimpos tarafına yürüyüp antik kenti gezebilir veya bahçeye dönüp gezinizi başka bir güne bırakabilirsiniz. Plaj, Özge Bungalow’a yürüyüş mesafesinde."],
+    "turtles": ["Caretta caretta yuvaları", "Çıralı, deniz kaplumbağalarının yuvalama alanı. Sahilde koruma kafesi görürseniz çevresinden dolaşın. Yuvaya veya yavrulara dokunmayın, flaş kullanmayın ve sahildeki güncel uyarılara uyun."],
+    "olympos": ["Olimpos Antik Kenti", "Çıralı’dan yürüyerek ulaşacağınız ören yerinde dereyi takip edin. İki kıyıdaki kalıntıları ve eski köprünün izlerini arayın. Ziyareti günün sonuna bırakacaksanız kapanıştan önce gişenin son giriş saatini kontrol edin."],
+    "yanartas": ["İkinci gün: Yanartaş", "Yanartaş’ta kayaların arasından çıkan doğal gaz alevlerini görebilirsiniz. Girişten sonra ağaçlar arasındaki taş basamaklar boyunca yokuş çıkılıyor. Kısa bir gezi istiyorsanız alevlerden sonra aynı yoldan geri dönmeyi planlayın."],
+    "trail": ["Likya Yolu ve Ulupınar", "Daha uzun bir yürüyüş için Likya Yolu’nun 11.01 etabı Çıralı’dan Yanartaş üzerinden Ulupınar yönüne devam ediyor. Etabın önemli bir kısmı tırmanış. Yola çıkmadan önce dönüş noktanızı ve köye nasıl döneceğinizi belirleyin."],
+    "boat": ["Tekneyle koylara açılmak", "Tekne günü planlıyorsanız kalkış iskelesini, dönüş saatini ve hangi koylarda durulacağını işletmeciye sorun. Ceneviz Koyu veya Suluada için seçtiğiniz turun Çıralı’dan mı, başka bir limandan mı başladığını kontrol edin."],
+    "season": ["Hangi mevsimde ne yapılır?", "İlkbahar ve sonbaharda yürüyüşe daha geniş zaman ayırabilirsiniz. Yazın tırmanışları serin saatlere, öğle molasını bahçeye bırakın. Kışın günler kısaldığı için gün ışığında dönüşü planlayın. Güncel hava durumunu ve parkur duyurularını kontrol edin."],
+    "stay": ["Çıralı’da nerede kalınır?", "Çocuklarla geliyorsanız plaja giden yolu ve yatak düzenini, grupla geliyorsanız odalarla çalışma alanının birbirine yakınlığını karşılaştırın. Özge Bungalow’da 13 bağımsız ahşap bungalov ve 80 m² yoga salonu aynı bahçede."]
+  }
+}

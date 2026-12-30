@@ -86,7 +86,7 @@
     document.addEventListener('click', event => {
         const link = event.target.closest('a');
         if (!link) return;
-        const source = link.closest('.side-menu-container') ? 'sidebar' : 'contact';
+        const source = document.body.dataset.topic || (link.closest('.side-menu-container') ? 'sidebar' : 'contact');
         if (link.protocol === 'tel:') window.siteAnalytics('phone_click', {source});
         if (link.protocol === 'mailto:') window.siteAnalytics('email_click', {source});
         if (link.hostname === 'wa.me') window.siteAnalytics('whatsapp_click', {source});

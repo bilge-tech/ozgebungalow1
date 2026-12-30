@@ -1,0 +1,28 @@
+{
+  "ask": "WhatsApp’tan müsaitlik sor",
+  "faq": "Sık sorulan sorular",
+  "yoga": {
+    "description": "Çıralı’da yoga grubunuz için 80 m² salon ve aynı bahçede konaklama. Matlar ücretsiz. Tarihinizi paylaşın, salon ve oda müsaitliğini birlikte kontrol edelim.",
+    "title": "Çıralı’da Yoga Salonu ve Grup Konaklaması",
+    "intro": "Çıralı’da grubunuzla aynı bahçede konaklayıp yoga yapabilirsiniz. 80 m² ahşap salonumuz ve 13 bağımsız bungalovumuz portakal ve limon ağaçları arasında yer alıyor.",
+    "back": "Yoga bölümüne dön",
+    "message": "Merhaba, … tarihlerinde … kişilik grubumuz için yoga salonu ve … bungalov müsait mi? Salon ücretini ve kullanım saatlerini öğrenebilir miyim?",
+    "questions": [
+      ["Grubumuz için salonu nasıl ayırtabiliriz?", "Giriş ve çıkış tarihlerinizi, kişi sayınızı ve kaç oda istediğinizi yazın. Sabah veya akşam çalışmayı planlıyorsanız saatleri de ekleyin. Salon ve oda müsaitliğini birlikte kontrol edelim."],
+      ["Mat getirmemiz gerekiyor mu?", "Salondaki matları ücretsiz kullanabilirsiniz. Katılımcı sayınızı ve çalışma düzeninizi bildirirseniz mat sayısını, yerleşimi ve salon kullanım ücretini önceden netleştirebiliriz."],
+      ["Fly yoga çalışması yapabilir miyiz?", "Salonumuz fly yogaya uygun. Programınızı kesinleştirmeden önce ekipman ihtiyacınızı, katılımcı sayısını ve eğitmen düzenini bizimle görüşün."]
+    ]
+  },
+  "family": {
+    "description": "Çıralı’da plaja yürüyüş mesafesinde 30 m² aile bungalovu. Çift kişilik yatak ve ranza ile oda düzenini inceleyin. Tarihleriniz için fiyat ve müsaitlik sorun.",
+    "title": "Çıralı’da Ranzalı Aile Bungalovu",
+    "intro": "Plaja yürüyüş mesafesindeki 30 m² ahşap aile bungalovumuzda bir çift kişilik yatak ve bir ranza bulunuyor. Odada klima ve ücretsiz Wi-Fi var.",
+    "back": "Odalara dön",
+    "message": "Merhaba, … tarihlerinde … yetişkin ve … çocuk için ranzalı aile bungalovunuz müsait mi? Fiyat ve kahvaltı bilgisi alabilir miyim?",
+    "questions": [
+      ["Aile odası ile standart oda arasındaki fark nedir?", "Her iki odada da çift kişilik yatak var. Standart odada bir koltuk, aile odasında ise çocuklar için ayrı yataklar sunan bir ranza bulunuyor."],
+      ["Ailemiz için yatak düzeni uygun mu?", "Yetişkin sayısını ve çocukların yaşlarını yazın. Ranzanın ailenize uygunluğunu ve ihtiyacınız varsa bebek yatağı durumunu birlikte kontrol edelim."],
+      ["Kahvaltı fiyata dahil mi?", "Konaklayacağınız tarihleri ve kişi sayısını ilettiğinizde oda fiyatını ve kahvaltının teklife dahil olup olmadığını teyit edebiliriz."]
+    ]
+  }
+}
